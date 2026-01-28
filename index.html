@@ -4,322 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jasa Pembuatan Website Murah & Cepat</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            overflow-x: hidden;
-            scroll-behavior: smooth;
-        }
-        
-        .slide {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 40px 20px;
-            position: relative;
-        }
-        
-        /* SLIDE 1 - INTRO */
-        .slide1 {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-        
-        .slide1-content {
-            max-width: 1200px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-        }
-        
-        .slide1-text h1 {
-            font-size: 3rem;
-            margin-bottom: 20px;
-            line-height: 1.2;
-        }
-        
-        .slide1-text p {
-            font-size: 1.3rem;
-            margin-bottom: 15px;
-            opacity: 0.95;
-        }
-        
-        .slide1-text .price-tag {
-            font-size: 1.5rem;
-            font-weight: bold;
-            margin: 25px 0;
-            padding: 15px 25px;
-            background: rgba(255,255,255,0.2);
-            border-radius: 10px;
-            display: inline-block;
-        }
-        
-        .btn-wa {
-            display: inline-block;
-            padding: 18px 40px;
-            background: #25D366;
-            color: white;
-            text-decoration: none;
-            border-radius: 50px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            transition: all 0.3s;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
-        }
-        
-        .btn-wa:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
-        }
-        
-        .mockup {
-            position: relative;
-        }
-        
-        .mockup img {
-            width: 100%;
-            height: auto;
-            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3));
-        }
-        
-        /* SLIDE 2 - PAKET */
-        .slide2 {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-        }
-        
-        .slide2-content {
-            max-width: 1300px;
-            width: 100%;
-        }
-        
-        .slide2-content h2 {
-            text-align: center;
-            font-size: 2.5rem;
-            color: white;
-            margin-bottom: 50px;
-        }
-        
-        .paket-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
-        
-        .paket-card {
-            background: white;
-            border-radius: 20px;
-            padding: 35px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-            transition: transform 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .paket-card:hover {
-            transform: translateY(-10px);
-        }
-        
-        .paket-card.popular::before {
-            content: "🔥 PALING LAKU";
-            position: absolute;
-            top: 20px;
-            right: -30px;
-            background: #ff6b6b;
-            color: white;
-            padding: 5px 40px;
-            transform: rotate(45deg);
-            font-size: 0.8rem;
-            font-weight: bold;
-        }
-        
-        .paket-card h3 {
-            font-size: 1.8rem;
-            margin-bottom: 15px;
-            color: #333;
-        }
-        
-        .paket-card .harga {
-            font-size: 2rem;
-            color: #667eea;
-            font-weight: bold;
-            margin-bottom: 25px;
-        }
-        
-        .paket-card ul {
-            list-style: none;
-            margin-bottom: 25px;
-        }
-        
-        .paket-card ul li {
-            padding: 10px 0;
-            border-bottom: 1px solid #eee;
-            color: #555;
-        }
-        
-        .paket-card ul li:before {
-            content: "✓ ";
-            color: #25D366;
-            font-weight: bold;
-            margin-right: 8px;
-        }
-        
-        .btn-order {
-            display: block;
-            width: 100%;
-            padding: 15px;
-            background: #667eea;
-            color: white;
-            text-align: center;
-            text-decoration: none;
-            border-radius: 10px;
-            font-weight: bold;
-            transition: all 0.3s;
-        }
-        
-        .btn-order:hover {
-            background: #5568d3;
-        }
-        
-        /* SLIDE 3 - TESTIMONI */
-        .slide3 {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-        }
-        
-        .slide3-content {
-            max-width: 1100px;
-            width: 100%;
-        }
-        
-        .slide3-content h2 {
-            text-align: center;
-            font-size: 2.5rem;
-            color: white;
-            margin-bottom: 50px;
-        }
-        
-        .testi-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-        
-        .testi-card {
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-        
-        .stars {
-            color: #ffd700;
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-        }
-        
-        .testi-card p {
-            color: #555;
-            font-size: 1.1rem;
-            margin-bottom: 15px;
-            line-height: 1.6;
-        }
-        
-        .testi-card .author {
-            color: #888;
-            font-weight: bold;
-        }
-        
-        /* SLIDE 4 - CLOSING */
-        .slide4 {
-            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
-        }
-        
-        .slide4-content {
-            max-width: 800px;
-            text-align: center;
-            color: white;
-        }
-        
-        .slide4-content h2 {
-            font-size: 3rem;
-            margin-bottom: 30px;
-        }
-        
-        .slide4-content p {
-            font-size: 1.5rem;
-            margin-bottom: 40px;
-        }
-        
-        .contact-info {
-            background: rgba(255,255,255,0.2);
-            padding: 30px;
-            border-radius: 15px;
-            margin-bottom: 30px;
-        }
-        
-        .contact-info div {
-            font-size: 1.3rem;
-            margin: 15px 0;
-        }
-        
-        .btn-wa-large {
-            display: inline-block;
-            padding: 25px 60px;
-            background: #25D366;
-            color: white;
-            text-decoration: none;
-            border-radius: 50px;
-            font-size: 1.5rem;
-            font-weight: bold;
-            transition: all 0.3s;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        }
-        
-        .btn-wa-large:hover {
-            transform: scale(1.05);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
-        }
-        
-        /* RESPONSIVE */
-        @media (max-width: 768px) {
-            .slide1-content {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-            
-            .slide1-text h1 {
-                font-size: 2rem;
-            }
-            
-            .slide1-text p {
-                font-size: 1.1rem;
-            }
-            
-            .paket-grid, .testi-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .slide4-content h2 {
-                font-size: 2rem;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-content">
+            <a href="#home" class="logo">
+                <div class="logo-icon">🌐</div>
+                <span>BuatWebKu</span>
+            </a>
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#paket">Paket</a></li>
+                    <li><a href="#testimoni">Testimoni</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </nav>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
     <!-- SLIDE 1: INTRO -->
-    <section class="slide slide1">
+    <section class="slide slide1" id="home">
         <div class="slide1-content">
             <div class="slide1-text">
                 <h1>Jasa Pembuatan Website Murah & Cepat Jadi</h1>
                 <p>Cocok untuk UMKM, jasa, personal brand, & online shop</p>
-                <div class="price-tag">Mulai dari 200 ribuan • Bisa langsung terima order via WhatsApp</div>
+                <div class="price-tag">Mulai dari 279 ribuan • Bisa langsung terima order via WhatsApp</div>
                 <a href="https://wa.me/6285755392526?text=Halo,%20saya%20mau%20konsultasi%20pembuatan%20website" class="btn-wa">👉 Konsultasi Gratis via WhatsApp</a>
             </div>
             <div class="mockup">
@@ -342,14 +59,17 @@
     </section>
 
     <!-- SLIDE 2: PAKET & HARGA -->
-    <section class="slide slide2">
+    <section class="slide slide2" id="paket">
         <div class="slide2-content">
             <h2>Pilih Paket Sesuai Kebutuhan</h2>
             <div class="paket-grid">
                 <!-- PAKET BASIC -->
                 <div class="paket-card popular">
                     <h3>🟢 PAKET BASIC</h3>
-                    <div class="harga">Rp200K - 300K</div>
+                    <div class="harga">
+                        <span class="harga-coret">Rp1.500.000</span>
+                        Rp279.000
+                    </div>
                     <ul>
                         <li>1 halaman website (landing page)</li>
                         <li>Desain simpel & rapi</li>
@@ -364,7 +84,10 @@
                 <!-- PAKET STANDARD -->
                 <div class="paket-card">
                     <h3>🔵 PAKET STANDARD</h3>
-                    <div class="harga">Rp400K - 500K</div>
+                    <div class="harga">
+                        <span class="harga-coret">Rp2.500.000</span>
+                        Rp599.000
+                    </div>
                     <ul>
                         <li>3 halaman (Home, Tentang, Kontak)</li>
                         <li>Desain lebih rapi</li>
@@ -379,7 +102,10 @@
                 <!-- PAKET BISNIS -->
                 <div class="paket-card">
                     <h3>🟣 PAKET BISNIS</h3>
-                    <div class="harga">Rp700K - 900K</div>
+                    <div class="harga">
+                        <span class="harga-coret">Rp4.000.000</span>
+                        Rp1.500.000
+                    </div>
                     <ul>
                         <li>Hingga 5 halaman</li>
                         <li>Desain custom ringan</li>
@@ -395,7 +121,10 @@
                 <!-- PAKET PRO -->
                 <div class="paket-card">
                     <h3>🔴 PAKET PRO</h3>
-                    <div class="harga">1 JUTA++</div>
+                    <div class="harga">
+                        <span class="harga-coret">Rp7.000.000</span>
+                        Rp3.200.000
+                    </div>
                     <ul>
                         <li>Request sesuai kebutuhan</li>
                         <li>Cocok untuk brand / perusahaan</li>
@@ -411,7 +140,7 @@
     </section>
 
     <!-- SLIDE 3: TESTIMONI -->
-    <section class="slide slide3">
+    <section class="slide slide3" id="testimoni">
         <div class="slide3-content">
             <h2>Apa Kata Mereka?</h2>
             <div class="testi-grid">
@@ -437,7 +166,7 @@
     </section>
 
     <!-- SLIDE 4: CLOSING -->
-    <section class="slide slide4">
+    <section class="slide slide4" id="kontak">
         <div class="slide4-content">
             <h2>Siap punya website hari ini?</h2>
             <p>Konsultasi gratis & tanpa ribet</p>
@@ -451,5 +180,7 @@
             <a href="https://wa.me/6285755392526?text=Halo,%20saya%20mau%20konsultasi%20pembuatan%20website" class="btn-wa-large">👉 Chat WhatsApp Sekarang</a>
         </div>
     </section>
+
+    <script src="script.js"></script>
 </body>
 </html>
